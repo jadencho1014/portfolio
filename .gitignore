@@ -1,0 +1,7 @@
+dist/
+vdist/
+node_modules/
+.env
+.env.*
+.vercel/
+.DS_Store

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaden Cho</title>
+<meta name="claude:search" content="A personal portfolio built as a small 3D exploration game: you walk a character around a snowy paper-cut town and ride a light-rail tram between stations, where each station is a job or project. Stepping inside a station opens its story, and two stations hold mini-games about leader election and caching. A plain list view sits one click away. Similar to a model railway diorama or a cozy walking game.">
+<meta name="description" content="Jaden Cho, software engineer and Waterloo CS student. A portfolio you walk around: a light-rail line whose stations are the jobs and projects along the way.">
+<meta name="theme-color" content="#F5F7F8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="world" aria-label="A snowy light-rail line you can walk around. Use the line map below to choose a station." role="img"></canvas>
+
+<header class="plate">
+  <div class="sign">
+    <span class="bullet" aria-hidden="true"></span>
+    <div>
+      <h1>Jaden Cho</h1>
+      <p>Software engineer. Computer Science at the University of Waterloo.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tools" aria-label="Site">
+  <p class="tally" id="tally">Visited 0 of 6<br>Played 0 of 2</p>
+  <button id="timeBtn" type="button" aria-pressed="false" aria-label="Night">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><path class="sun" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/><path class="moon" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>
+    <span>Day</span>
+  </button>
+  <button id="wxBtn" type="button" aria-pressed="false">Clear</button>
+  <button id="sound" type="button" aria-pressed="false">Sound off</button>
+  <button id="listBtn" type="button">List</button>
+</nav>
+
+<p class="loading" id="loading">Laying the track…</p>
+
+<div class="prompt" id="prompt" hidden>
+  <p id="promptTitle">Station</p>
+  <div class="prompt-acts" id="promptActs"></div>
+</div>
+
+<div class="fade" id="fade" aria-hidden="true"></div>
+<div class="hurt" id="hurt" aria-hidden="true"></div>
+<div class="hp" id="hp" hidden role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span>Health</span><i><b id="hpFill"></b></i></div>
+
+<footer class="dash">
+  <p class="hint" id="hint">Walk with the arrow keys, or click a station</p>
+  <div class="strip" id="strip" aria-label="Line map"></div>
+</footer>
+
+<aside class="panel" id="panel" hidden aria-labelledby="panelTitle" role="dialog">
+  <div class="panel-sign">
+    <span class="bullet" aria-hidden="true"></span>
+    <h2 id="panelTitle">Station</h2>
+    <button class="close" id="panelClose" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body" id="panelBody"></div>
+</aside>
+
+<section class="list" id="list" hidden aria-labelledby="listTitle" role="dialog">
+  <div class="list-in">
+    <div class="list-head">
+      <h2 id="listTitle">The whole line, as a list</h2>
+      <button id="listClose" type="button">Back to the map</button>
+    </div>
+    <div id="listBody"></div>
+  </div>
+</section>
+
+<div class="game" id="game" hidden role="dialog" aria-labelledby="gameTitle">
+  <div class="game-in">
+    <div class="panel-sign">
+      <span class="bullet" aria-hidden="true"></span>
+      <h2 id="gameTitle">Game</h2>
+      <button class="close" id="gameClose" type="button" aria-label="Close game">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="game-body" id="gameBody"></div>
+  </div>
+</div>
+
+<noscript>
+  <div class="nojs">
+    <h2>Jaden Cho</h2>
+    <p>This site is a small snowy town you walk around, with a tram between jobs and projects, and it needs JavaScript.
+    You can find me on <a href="https://github.com/jadencho1014">GitHub</a> and
+    <a href="https://www.linkedin.com/in/jadencho1014">LinkedIn</a>, or write to j9cho@uwaterloo.ca.</p>
+  </div>
+</noscript>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
