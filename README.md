@@ -40,6 +40,8 @@ Then open http://localhost:8000.
 ## Deploy
 
 Live at https://jaden-cho-portfolio.vercel.app (Vercel project `jaden-cho-portfolio`).
+The project is connected to this GitHub repo: every push to `main` deploys to production,
+and other branches get preview deployments.
 
 It is a plain static folder, so the simplest redeploy is `vercel --prod` from this folder, or
 drag it into Vercel, Netlify or Cloudflare Pages. The live build is an esbuild bundle
